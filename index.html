@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORIN — Every space knows your song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-dim: rgba(201,168,76,0.15);
+    --gold-line: rgba(201,168,76,0.25);
+    --white: #F5F0E8;
+    --black: #080808;
+    --text-dim: rgba(245,240,232,0.45);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'Cormorant Garamond', serif; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 28px 60px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent); }
+  .nav-logo { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; color: var(--white); }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--black); background: var(--gold); padding: 10px 24px; text-decoration: none; }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px 60px 80px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.06) 0%, transparent 65%), radial-gradient(ellipse 50% 80% at 10% 80%, rgba(201,168,76,0.03) 0%, transparent 60%); }
+  .hero-wave { position: absolute; bottom: 80px; left: 0; right: 0; height: 120px; opacity: 0.12; }
+  .wave-bar { display: inline-block; width: 2px; background: var(--gold); margin: 0 2px; border-radius: 1px; animation: wave 1.8s ease-in-out infinite; transform-origin: bottom; }
+  @keyframes wave { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+  .hero-title { font-size: clamp(72px, 12vw, 160px); font-weight: 300; line-height: 0.92; letter-spacing: -4px; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle { font-size: clamp(18px, 2.5vw, 28px); font-weight: 300; font-style: italic; color: var(--text-dim); max-width: 640px; line-height: 1.5; margin-bottom: 60px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+  .hero-actions { display: flex; gap: 24px; align-items: center; opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; flex-wrap: wrap; }
+  .btn-primary { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--black); background: var(--gold); padding: 16px 36px; text-decoration: none; display: inline-block; }
+  .btn-secondary { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); text-decoration: none; border-bottom: 1px solid var(--gold-line); padding-bottom: 2px; }
+  .hero-scroll { position: absolute; bottom: 40px; right: 60px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-dim); writing-mode: vertical-rl; animation: fadeIn 1s ease forwards 1.5s; opacity: 0; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .marquee-wrap { border-top: 1px solid var(--gold-line); border-bottom: 1px solid var(--gold-line); padding: 18px 0; overflow: hidden; background: rgba(201,168,76,0.03); }
+  .marquee-track { display: flex; gap: 60px; animation: marquee 20s linear infinite; white-space: nowrap; }
+  .marquee-item { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-dim); flex-shrink: 0; }
+  .marquee-dot { color: var(--gold); margin: 0 30px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  section { padding: 120px 60px; position: relative; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 60px; display: flex; align-items: center; gap: 16px; }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--gold-line); }
+  .problem { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .problem-text h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 300; line-height: 1.1; letter-spacing: -2px; margin-bottom: 32px; }
+  .problem-text h2 em { font-style: italic; color: var(--gold); }
+  .problem-text p { font-size: 20px; font-weight: 300; color: var(--text-dim); line-height: 1.7; }
+  .problem-visual { position: relative; height: 400px; border: 1px solid var(--gold-line); display: flex; flex-direction: column; justify-content: center; padding: 48px; background: linear-gradient(135deg, rgba(201,168,76,0.04), transparent); }
+  .screen-header { font-family: 'DM​​​​​​​​​​​​​​​​
